@@ -1,114 +1,85 @@
-📌 Automação de Testes de API Moderna
+# 🚀 Automação de Testes de API
 
-Este projeto foi desenvolvido como parte de um desafio prático de Qualidade de Software (QA), com o objetivo de estruturar uma base completa de testes automatizados para APIs modernas.
+Projeto desenvolvido para estruturar uma base de testes automatizados para APIs modernas, cobrindo testes funcionais, declarativos e de performance assíncrona.
 
-Ele cobre testes funcionais, testes declarativos e testes de performance assíncrona utilizando ferramentas amplamente usadas no mercado.
+---
 
-🚀 Tecnologias utilizadas
-Python 3.9+
-Pytest
-Pytest-asyncio
-HTTPX
-Tavern
-FastAPI
-📂 Estrutura do projeto
+## 🛠️ Tecnologias
+
+- Python 3.9+
+- Pytest + pytest-asyncio
+- HTTPX
+- Tavern
+- FastAPI
+
+---
+
+## 📁 Estrutura
+
+
 .
 ├── api_pagamentos.py
 ├── utils.py
 ├── test_fluxo_todos.tavern.yaml
 ├── test_performance.py
-├── .gitignore
-└── README.md
-🧪 Parte 1 — Teste de Contrato com Tavern
+└── .gitignore
 
-Arquivo:
 
-test_fluxo_todos.tavern.yaml
-✔ O que foi feito:
-Teste declarativo em YAML
-Parametrização com múltiplos IDs (1, 5, 15)
-Encadeamento de requisições (uso de dados da resposta anterior)
-Integração com função Python (utils.py)
-🔁 Fluxo testado:
-Busca uma tarefa específica (/todos/{id})
-Captura o userId
-Busca todas as tarefas do usuário (/todos?userId=...)
-Valida que a resposta é uma lista válida com a chave completed
-⚡ Parte 2 — Teste de Performance Assíncrona
+---
 
-Arquivos:
+## 🧪 Testes implementados
 
-api_pagamentos.py
-test_performance.py
-✔ O que foi feito:
-Teste assíncrono com pytest-asyncio
-Uso de httpx.AsyncClient
-Execução sem rede com ASGITransport
-Simulação de múltiplas requisições simultâneas
-📊 Cenários testados:
-5 requisições simultâneas
-20 requisições simultâneas
-50 requisições simultâneas
-🎯 Objetivo:
+### 🔹 Contrato de API (Tavern)
+- Teste declarativo em YAML  
+- Parametrização (`1, 5, 15`)  
+- Encadeamento de requisições  
+- Validação com função Python  
 
-Garantir que o endpoint é não bloqueante.
+✔ Fluxo:
+1. Busca tarefa (`/todos/{id}`)
+2. Captura `userId`
+3. Busca tarefas do usuário
+4. Valida estrutura da resposta
 
-Mesmo com alta concorrência, o tempo total deve permanecer abaixo de 3.5 segundos, provando execução paralela eficiente.
+---
 
-🧠 Parte 3 — Boas Práticas
+### ⚡ Performance Assíncrona
+- Testes com `pytest-asyncio`  
+- Execução sem rede (`ASGITransport`)  
+- Requisições simultâneas com `asyncio.gather`  
 
-Arquivo:
+📊 Cenários:
+- 5, 20 e 50 requisições simultâneas  
 
-.gitignore
-✔ Configurado para ignorar:
-Cache do Python (__pycache__)
-Cache do Pytest (.pytest_cache)
-Ambientes virtuais (venv)
-Arquivos do sistema e IDE
-▶️ Como executar o projeto
-1. Criar ambiente virtual
+🎯 Resultado esperado:
+> Tempo total < **3.5s**, comprovando execução não bloqueante
+
+---
+
+## ▶️ Como executar
+
+```bash
+# criar ambiente
 python -m venv venv
-Ativar:
 
-Windows
-
+# ativar (Windows)
 venv\Scripts\activate
 
-Linux / Mac
-
-source venv/bin/activate
-2. Instalar dependências
+# instalar dependências
 pip install pytest pytest-asyncio httpx tavern fastapi uvicorn
-3. Executar os testes
 
-Todos os testes:
-
+# rodar testes
 pytest -v -s
-
-Apenas Tavern:
-
-pytest test_fluxo_todos.tavern.yaml -v -s
-
-Apenas performance:
-
-pytest test_performance.py -v -s
 💡 Conceitos aplicados
 Testes de contrato de API
-Testes declarativos com YAML
-Parametrização de testes
-Testes assíncronos com asyncio
-Concorrência e paralelismo
-Execução de testes sem rede (ASGITransport)
-🔥 Diferencial técnico
+Parametrização
+Concorrência com asyncio
+Execução sem rede
+Validação automatizada de respostas
+🔥 Diferencial
 
-O teste de performance valida que a API é verdadeiramente assíncrona:
+A API foi validada como assíncrona e não bloqueante, mantendo o tempo de resposta mesmo sob alta concorrência.
 
-Utiliza async/await
-Executa múltiplas requisições simultaneamente
-Evita bloqueios (como time.sleep)
+👩‍💻 Autora
 
-Caso a implementação fosse síncrona, o tempo de execução aumentaria proporcionalmente ao número de requisições — o que não ocorre neste projeto.
-
-📌 Autor
-
-Desenvolvido por Ana Beatriz Silva Santos 💻
+Ana Beatriz Silva Santos
