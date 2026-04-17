@@ -19,6 +19,7 @@ Projeto desenvolvido para estruturar uma base de testes automatizados para APIs 
 
 .
 ├── api_pagamentos.py
+
 ├── utils.py
 ├── test_fluxo_todos.tavern.yaml
 ├── test_performance.py
