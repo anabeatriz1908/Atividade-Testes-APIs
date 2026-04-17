@@ -80,11 +80,17 @@ source venv/bin/activate
 2. Instalar dependências
 pip install pytest pytest-asyncio httpx tavern fastapi uvicorn
 3. Executar os testes
+
 Todos os testes:
+
 pytest -v -s
+
 Apenas Tavern:
+
 pytest test_fluxo_todos.tavern.yaml -v -s
+
 Apenas performance:
+
 pytest test_performance.py -v -s
 💡 Conceitos aplicados
 Testes de contrato de API
@@ -105,4 +111,4 @@ Caso a implementação fosse síncrona, o tempo de execução aumentaria proporc
 
 📌 Autor
 
-Desenvolvido por Ana Beatriz Silva Santos 
+Desenvolvido por Ana Beatriz Silva Santos 💻
