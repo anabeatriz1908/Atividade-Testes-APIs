@@ -57,16 +57,23 @@ pip install pytest pytest-asyncio httpx tavern fastapi uvicorn
 
 # rodar testes
 pytest -v -s
-💡 Conceitos aplicados
+```
+
+## 💡 Conceitos aplicados
 Testes de contrato de API
 Parametrização
 Concorrência com asyncio
 Execução sem rede
 Validação automatizada de respostas
-🔥 Diferencial
+
+---
+
+## 🔥 Diferencial
 
 A API foi validada como assíncrona e não bloqueante, mantendo o tempo de resposta mesmo sob alta concorrência.
 
-👩‍💻 Autora
+---
+
+## 👩‍💻 Autora
 
 Ana Beatriz Silva Santos
